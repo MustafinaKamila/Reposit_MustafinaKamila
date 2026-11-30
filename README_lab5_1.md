@@ -19,13 +19,13 @@ uniform(0, 50) + uniform(0, 50).
 Команды выполняются из главной папки проекта.
 
 ```bash
-python3 -m num_series.main --kind triangular --n 1000 --window 10 --seed 42 --benchmark
+python3 main.py --kind triangular --n 1000 --window 10 --seed 42 --benchmark
 ```
 
 ## Проверка окна 1
 
 ```bash
-python3 -m num_series.main --kind triangular --n 5 --window 1 --seed 42
+python3 main.py --kind triangular --n 5 --window 1 --seed 42
 ```
 
 Обе SMA и WMA при окне 1 должны совпадать с исходным рядом
@@ -36,7 +36,7 @@ python3 -m num_series.main --kind triangular --n 5 --window 1 --seed 42
 ## Проверка окна, равного длине ряда
 
 ```bash
-python3 -m num_series.main --kind triangular --n 5 --window 5 --seed 42
+python3 main.py --kind triangular --n 5 --window 5 --seed 42
 ```
 
 Обе SMA содержат одно число — среднее всего ряда: 40.067.
@@ -44,3 +44,13 @@ WMA содержит одно взвешенное среднее: 40.252.
 MAD исходного ряда: 10.6359.
 
 ![Проверка окна 5](screenshots/window_5.png)
+
+### Замер производительности скользящей средней
+
+Для сравнения реализаций SMA через список и через `deque` используйте флаг `--benchmark`:
+
+```bash
+python main.py --kind random --n 5000 --window 20 --benchmark
+```
+
+Будут выведены средние времена выполнения в секундах для обеих реализаций.

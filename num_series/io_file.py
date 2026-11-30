@@ -36,6 +36,7 @@ def load_series_csv(path: PathLike) -> List[float]:
     if not file_path.exists():
         raise ValueError(f"Файл не найден: {file_path}")
     result: List[float] = []
+    has_index_column = False
     try:
         with file_path.open("r", encoding="utf-8") as f:
             for lineno, raw in enumerate(f, start=1):
@@ -50,12 +51,16 @@ def load_series_csv(path: PathLike) -> List[float]:
                     values = [float(t) for t in tokens]
                 except ValueError:
                     if lineno == 1:
-                        continue # считаем это заголовком
+                        if [t.lower() for t in tokens[:2]] == ["i", "value"]:
+                            has_index_column = True
+                        continue  # считаем это заголовком
                     raise ValueError(
                         f"{file_path}:{lineno}: строка '{line}' содержит "
                         f"нечисловые значения"
                     )
-                    result.extend(values)
+                if has_index_column:
+                    values = values[1:]
+                result.extend(values)
     except OSError as err:
         raise ValueError(f"Не удалось прочитать файл {file_path}: {err}") from err
     if not result:

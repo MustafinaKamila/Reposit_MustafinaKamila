@@ -7,8 +7,12 @@ from typing import List, Sequence
 
 def _check_window(window: int, n: int) -> None:
     """Проверяет размер окна."""
-    if window < 1 or window > n:
+    if isinstance(window, bool) or not isinstance(window, int):
+        raise ValueError("window должно быть целым числом")
+    if window < 1:
         raise ValueError("window должно быть от 1 до длины ряда")
+    if window > n:
+        raise ValueError("window не может быть больше длины ряда")
 
 
 def simple_moving_average(data: Sequence[float], window: int) -> List[float]:
